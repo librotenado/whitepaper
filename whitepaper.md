@@ -1,12 +1,12 @@
 ---
 title: librotenado
 subtitle: An open protocol for accounting data in Europe
-version: 0.7
+version: 0.10
 status: Draft
 ---
 
 > [!NOTE]
-> Draft v0.7, in step with version 0.7 of the specification. Statements marked **OPEN** are not yet verified and
+> Draft v0.10, in step with version 0.10 of the specification. Statements marked **OPEN** are not yet verified and
 > are collected under "Open points" at the end. Sources are numbered in square brackets and listed under "Sources".
 
 ## 1. Summary
@@ -133,11 +133,15 @@ How an owner keeps its books is recorded from a date on, as an event of its own:
 of the financial year, cash basis or double entry, the VAT scheme with the period of its returns and whether their
 deadlines are extended, the national chart it works with, and the region whose public holidays move its deadlines.
 Every device then derives the same reports and deadlines. The books start with **opening balances**, booked once
-against the opening balance sheet; after that, balances carry on from year to year by themselves.
+against the opening balance sheet; after that, balances carry on from year to year by themselves. There is no
+closing booking: a balance sheet shows the income and expenses of the current financial year as the result for the
+year and those of earlier years as retained earnings. Moving the start of the financial year ends the year before
+early – a short financial year.
 
 An owner's books are **closed** up to a date by an event that names the state of the books it was decided on and the
 software the figures were derived with. A booking or configuration that arrives later for a closed period, written
-offline on another device, is reported; corrections go into the open period. Reopening a period is **OPEN**.
+offline on another device, is reported; corrections go into the open period. A closed period is **reopened** only
+by an event of its own that names the closing and gives a reason; nothing is deleted.
 
 ### 4.2 A harmonised chart of accounts
 
@@ -376,17 +380,18 @@ the ones that may follow; the specification makes no assumption about it.
 
 ### 8.1 Where it stands
 
-Version 0.7 of the specification and the reference library covers, as a draft:
+Version 0.10 of the specification and the reference library covers, as a draft:
 
-- the base types, events and synchronisation, and the canonical encoding (parts 0001–0003);
+- the base types, events and synchronisation, and the canonical encoding (parts 0001–0003), with closing and
+  reopening periods (0002);
 - the harmonised chart of accounts with the French PCG and the German SKR 03 and SKR 04 as translations (0004);
 - documents with their originals: e-invoices after EN 16931 read and written in UBL and CII, with XRechnung and
   ZUGFeRD, tested against the published test cases of the German KoSIT; bank statements from camt.053, MT940 and CSV
   (0005);
-- parties with their contacts, the configuration of their books, how they write invoices and a series of invoice
-  numbers per device (0008);
+- parties with their contacts, the configuration of their books with financial years, short ones included, how they
+  write invoices and a series of invoice numbers per device (0008);
 - reports: the German balance sheet and profit and loss account after the HGB, the advance VAT return, the Anlage EÜR
-  and the positions of the E-Bilanz (0009);
+  and the positions of the E-Bilanz, with the result of the year on equity (0009);
 - filings, their events and the interface to the adapters that submit them (0007), and the data transfer to German
   tax auditors after the GoBD (0010);
 - end-to-end encryption: members and keys, the member list, envelopes, relays, invitations and recovery codes (0006).
@@ -438,7 +443,7 @@ mostly from European languages – fitting for a protocol meant to become a Euro
 
 1. Have tax advisers review the German mappings – charts, reports, tax codes – before the first stable release.
 2. Share books with other people – rights, removing members – and give relays a home with public bodies (6.5, 6.6).
-3. Reopening closed periods and revaluation (4.1, 4.4).
+3. Revaluation of foreign currencies at period end (4.4).
 4. Build the first filing adapter (Germany).
 5. Complete the country list with sources (chapter 5) and add the next countries, Austria and Switzerland first.
 6. Write a translation to SAF-T with its test suite.
@@ -454,7 +459,7 @@ mostly from European languages – fitting for a protocol meant to become a Euro
 - **Country list:** complete list of mandatory formats per country with sources (5.2).
 - **Test data:** licence review of official example files per source (5.3).
 - **Germany, retention:** exact requirements for retaining the structured part of an e-invoice (5.4).
-- **Fiscal periods and foreign currencies:** reopening closed periods, revaluation (4.1, 4.4).
+- **Foreign currencies:** revaluation at period end (4.4).
 - **Encryption:** access for a limited time; seeds in the key store of the operating system (6.5).
 - **Relays:** interest of public bodies and the legal framework for running relays (6.6).
 - **ELSTER/ERiC:** conditions for integrating ERiC into an open implementation (7).
