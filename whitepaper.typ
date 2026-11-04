@@ -4,11 +4,11 @@
 #show: librotenado.with(
   title: "librotenado",
   subtitle: "An open protocol for accounting data in Europe",
-  version: "0.6",
+  version: "0.7",
   date: none,
   status: "Draft",
-  stand: "2026-10-30",
-  rev: "4797ad7",
+  stand: "2026-11-04",
+  rev: "8c702b4",
 )
 
 == 1. Summary
@@ -359,7 +359,10 @@ per country] that implement it.
 
 Adapters are separate services that an implementation reaches over HTTPS through a documented REST interface, so they can
 run on the same machine or be offered by a provider. Credentials for an authority\'s system stay with the adapter or
-the device that submits; they are not part of the protocol.
+the device that submits; they are not part of the protocol. What the two sides send each other is specified as
+types: the submission with its filer, the status of a submission, the receipt the authority returned, and errors. The
+implementation authenticates itself to the adapter with a bearer token, and an adapter refuses a submission whose
+filer is not the filing\'s.
 
 The first adapter targets Germany, where tax filings are submitted through ELSTER; the tax administration provides
 software vendors with the ERiC library for checking and transmitting data \[22\]. Under which conditions an open
@@ -375,14 +378,14 @@ librotenado is meant to have many implementations. The project provides:
 - #strong[the specification] -- the model, the translations, the synchronisation and encryption rules, the filing
   interface, and the test suites;
 - #strong[a reference library in Rust] -- data model, translations, synchronisation and encryption, usable from other
-  languages through bindings (#strong[OPEN];: which bindings first).
+  languages through bindings (#strong[OPEN];: which bindings first); published on crates.io.
 
 The first application built on librotenado is #strong[spezado];, a free accounting program. It is one implementation among
 the ones that may follow; the specification makes no assumption about it.
 
 === 8.1 Where it stands
 <81-where-it-stands>
-Version 0.6 of the specification and the reference library covers, as a draft:
+Version 0.7 of the specification and the reference library covers, as a draft:
 
 - the base types, events and synchronisation, and the canonical encoding (parts 0001--0003);
 - the harmonised chart of accounts with the French PCG and the German SKR 03 and SKR 04 as translations (0004);
@@ -393,10 +396,11 @@ Version 0.6 of the specification and the reference library covers, as a draft:
   numbers per device (0008);
 - reports: the German balance sheet and profit and loss account after the HGB, the advance VAT return, the Anlage EÜR
   and the positions of the E-Bilanz (0009);
-- filings and their events (0007), and the data transfer to German tax auditors after the GoBD (0010);
+- filings, their events and the interface to the adapters that submit them (0007), and the data transfer to German
+  tax auditors after the GoBD (0010);
 - end-to-end encryption: members and keys, the member list, envelopes, relays, invitations and recovery codes (0006).
 
-The adapter interface (0007) is a proposal. spezado, a preview, keeps a freelancer\'s books for a year on this basis
+spezado, a preview, keeps a freelancer\'s books for a year on this basis
 and synchronises them between the person\'s devices. The German mappings are drafts until tax advisers have reviewed them.
 
 == 9. Licences and governance
