@@ -4,11 +4,11 @@
 #show: librotenado.with(
   title: "librotenado",
   subtitle: "An open protocol for accounting data in Europe",
-  version: "0.1",
+  version: "0.12",
   date: none,
   status: "Draft",
-  stand: "2026-11-04",
-  rev: "8d3bea1",
+  stand: "2026-11-05",
+  rev: "23c05d5",
 )
 
 == 1. Summary
@@ -208,7 +208,10 @@ with them.
 functions of the events and the chart of accounts. A #strong[report mapping] says, for one version of one national
 report, which accounts and tax codes fall into which of its positions; the protocol publishes the mappings per
 country and year, as drafts until tax advisers of the country have reviewed them. Because every report is derived,
-it can be recomputed for any point in time and any version of the rules.
+it can be recomputed for any point in time and any version of the rules. Some reports are kept #strong[per customer] -- the
+recapitulative statement of supplies to businesses in other EU member states sums them per customer\'s VAT
+identification number, taken from the invoices behind the bookings; a booking that names none, or several, goes to the
+review list instead of being guessed.
 
 A #strong[filing] is a report submitted to an authority. It records the #strong[state] of the books it was derived from -- a
 hash over all events -- so that anyone with the same events can derive it again, and it shows when later events make
@@ -389,7 +392,7 @@ the ones that may follow; the specification makes no assumption about it.
 
 === 8.1 Where it stands
 <81-where-it-stands>
-Version 0.10 of the specification and the reference library covers, as a draft:
+Version 0.12 of the specification and the reference library covers, as a draft:
 
 - the base types, events and synchronisation, and the canonical encoding (parts 0001--0003), with closing and
   reopening periods (0002);
@@ -400,9 +403,10 @@ Version 0.10 of the specification and the reference library covers, as a draft:
 - parties with their contacts, the configuration of their books with financial years, short ones included, how they
   write invoices and a series of invoice numbers per device (0008);
 - reports: the German balance sheet and profit and loss account after the HGB, the advance VAT return, the Anlage EÜR
-  and the positions of the E-Bilanz, with the result of the year on equity (0009);
-- filings, their events and the interface to the adapters that submit them (0007), and the data transfer to German
-  tax auditors after the GoBD (0010);
+  and the positions of the E-Bilanz, with the result of the year on equity, and the recapitulative statement per
+  customer (0009);
+- filings, derived over a period, from the balances or per customer, their events and the interface to the adapters
+  that submit them (0007), and the data transfer to German tax auditors after the GoBD (0010);
 - end-to-end encryption: members and keys, the member list, envelopes, relays, invitations and recovery codes (0006).
 
 spezado, a preview, keeps a freelancer\'s books for a year on this basis
