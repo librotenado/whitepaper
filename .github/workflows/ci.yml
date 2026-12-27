@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# The licence check (REUSE) and a sign-off (DCO) on every commit of a pull request, from falkoss/starterpack, pinned
-# by commit.
+# The licence check (REUSE) and a sign-off (DCO) on every commit, from falkoss/starterpack, pinned by commit.
 name: CI
 
 on:
@@ -14,6 +13,6 @@ permissions:
 
 jobs:
   licences:
-    uses: falkoss/starterpack/.github/workflows/reuse.yml@4c37856fa8c0e9a415d1bf207a1d6ccefb1157b6
+    uses: falkoss/starterpack/.github/workflows/reuse.yml@ecd773ca4e2203c50e1a99ce29de24acbc12ec79
   sign-off:
-    uses: falkoss/starterpack/.github/workflows/dco.yml@4c37856fa8c0e9a415d1bf207a1d6ccefb1157b6
+    uses: falkoss/starterpack/.github/workflows/dco.yml@ecd773ca4e2203c50e1a99ce29de24acbc12ec79
