@@ -59,9 +59,9 @@ With the computer, each program got a memory of its own, laid out as its makers 
 simply no agreement on what an entry looks like when a machine keeps it. Agreements came later, one after the other, and
 each came from someone who needed one particular part:
 
-- **The auditors.** In 2005 the OECD published the first guidance on a standard audit file for tax, SAF-T, so that auditors
-  get data from any accounting system in a readable form [4]. Norway has required businesses to be able to produce such
-  a file for periods from 2020 on [5].
+- **The auditors.** In 2005 the OECD published the first guidance on a standard audit file for tax, SAF-T, so that
+  auditors get data from any accounting system in a readable form [4]. Norway has required all but small businesses to
+  be able to produce such a file for periods from 2020 on [5].
 - **The banks.** ISO 20022 describes, among many other messages, the account statement that a bank sends to its customer
   [6].
 - **The stock exchanges and tax offices.** Listed companies in the EU publish their annual reports in a single electronic
@@ -71,14 +71,18 @@ each came from someone who needed one particular part:
 
 The invoice is where Europe came closest to a common language. It is also where one can watch the dialects grow. Italy
 has required electronic invoices between businesses at home since 2019 [10]. Poland introduced its national system in
-stages from February 2026 [11]. Spain regulates the invoicing software itself and has every invoice record contain a
-fingerprint of the one before [12]. France set the start for September 2026, with small businesses following a year later in
-issuing [13]. In Germany, only structured data has counted as an electronic invoice since 2025 [14]. Each country has its
-reasons, dates, exceptions and additions.
+stages from February 2026 [11]. Spain has chosen to regulate the invoicing software itself; its rules demand that
+every invoice record contain a fingerprint of the one before [12]. France set the start for September 2026, with small
+and medium-sized businesses following a year later in issuing [13]. In Germany, only structured data has counted as an
+electronic invoice since 2025 [14]. Each country has its reasons, dates, exceptions and additions.
 
 The EU is trying to bring this back together: from July 2030, transactions between businesses across borders are to be
 reported digitally, and by 2035 countries with a reporting system of their own must have aligned it with the European
 one [15]. That will help the invoice. The books behind it are not its subject.
+
+Perhaps that is no accident. Auditors, banks and tax offices need their part every day and can ask for it. Whoever
+wants to take their books along needs the whole, but only once or twice in a lifetime, and seldom sits at the table
+where standards are made.
 
 ## 3. What there is today
 
