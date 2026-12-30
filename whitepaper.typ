@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "1546759",
+  rev: "e5b290e",
 )
 
 #emph[This paper says why librotenado exists and what it wants to become. What it can do today is in the
@@ -200,7 +200,7 @@ receipt, its corrections and the note from March. The old program could be opene
 The tax adviser uses other software than the carpenter. Neither notices. They work in the same books, not on two copies
 of them, and when both touch the same thing, they see it and talk about it.
 
-Somebody runs a bicycle shop and a café. Two sets of books, two results, one VAT return, and nobody adds anything up
+One person runs a bicycle shop and a café. Two sets of books, two results, one VAT return, and nobody adds anything up
 by hand.
 
 A French group buys a workshop in Freiburg. Nobody retypes a chart of accounts. The accounts from Freiburg can be
@@ -211,11 +211,15 @@ change. In future one of them, or a chamber of tax advisers, or the ministry its
 with examples to test it against, and all others use it. Makers compete on being pleasant and clever. They no longer compete on who
 has typed in the form.
 
+The tax office announces an audit. The auditor gets the year in question and nothing else, can follow every figure
+back to its receipt, and can check that nothing is missing.
+
 Somebody writes a small program for one single thing, a cash book for a village festival, a statistic for a co-operative of
 farmers. It does not have to become an accounting suite first, because it can read and write books.
 
-And in forty years a historian opens the books of a small company that no longer exists, kept in a program nobody
-remembers, and reads them like Pacioli\'s readers read a ledger.
+And in forty years a historian opens the books of a small company that no longer exists. The family gave them to the
+town archive instead of erasing them. Nobody remembers the program they were kept in, and they can be read like a
+ledger from Pacioli\'s time.
 
 That is the aim: #strong[that books belong to those who keep them, and can be read by everyone they are shown to] -- in every
 program, in every country of Europe, for as long as they are needed.
