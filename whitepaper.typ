@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "639f0ff",
+  rev: "ca57e62",
 )
 
 #emph[This paper says why librotenado exists and what it wants to become. What it can do today is in the
@@ -161,6 +161,13 @@ Books tell what somebody earns, whom they owe and how they are doing. They shoul
 nobody on the way. The protocol demands that whatever carries books between devices cannot read them. It does not say
 how, because the answer has nothing to do with accounting and will change more often than accounting does.
 
+=== Kept as long as needed, then gone
+<kept-as-long-as-needed-then-gone>
+That nothing is overwritten does not mean that everything stays forever. Books name customers, suppliers and
+employees, and European law wants data about people kept no longer than its purpose requires \[23\]. While the law asks
+for the books, nothing may disappear from them. Once it no longer does, whoever keeps them must be able to let them
+go, and what remains should show that they were erased on purpose and not tampered with.
+
 === Exact, and the same everywhere
 <exact-and-the-same-everywhere>
 Money is counted, not measured: twelve euros forty are 1,240 cents, not a fraction that a computer rounds. And every
@@ -217,7 +224,7 @@ LIBRO + TENi + ADO → librotenado
 ```
 
 #emph[librotenado] is Esperanto for bookkeeping: #emph[libro] (book) + #emph[teni] (to keep) + #emph[-ado] (ongoing action) -- book-keeping,
-word for word. The dictionary \[23\] explains it as entering income and expenditure, #emph[en- kaj el-spezoj];, into the books --
+word for word. The dictionary \[24\] explains it as entering income and expenditure, #emph[en- kaj el-spezoj];, into the books --
 the very word spezado, its first implementation, is named after. Esperanto belongs to no nation and takes its roots
 mostly from European languages -- fitting for a protocol meant to become a European standard. Say #emph[li-bro-te-NA-do];.
 
@@ -288,5 +295,8 @@ the regulation: Real Decreto 1007/2023, #link("https://www.boe.es/diario_boe/txt
 \[22\] Agencia Tributaria, practical guide, VERI\*FACTU.
 #link("https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/5-impuesto-sobre-valor-anadido/5_12-veri-factu.html")
 
-\[23\] Reta Vortaro, the free Esperanto dictionary, articles #emph[libr/o] and #emph[spez/o];.
+\[23\] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 5 (1) (e).
+#link("https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng")
+
+\[24\] Reta Vortaro, the free Esperanto dictionary, articles #emph[libr/o] and #emph[spez/o];.
 #link("https://www.reta-vortaro.de/revo/art/libr.html");, #link("https://www.reta-vortaro.de/revo/art/spez.html")

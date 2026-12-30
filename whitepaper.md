@@ -162,6 +162,13 @@ Books tell what somebody earns, whom they owe and how they are doing. They shoul
 nobody on the way. The protocol demands that whatever carries books between devices cannot read them. It does not say
 how, because the answer has nothing to do with accounting and will change more often than accounting does.
 
+### Kept as long as needed, then gone
+
+That nothing is overwritten does not mean that everything stays forever. Books name customers, suppliers and
+employees, and European law wants data about people kept no longer than its purpose requires [23]. While the law asks
+for the books, nothing may disappear from them. Once it no longer does, whoever keeps them must be able to let them
+go, and what remains should show that they were erased on purpose and not tampered with.
+
 ### Exact, and the same everywhere
 
 Money is counted, not measured: twelve euros forty are 1,240 cents, not a fraction that a computer rounds. And every
@@ -218,7 +225,7 @@ LIBRO + TENi + ADO → librotenado
 ```
 
 *librotenado* is Esperanto for bookkeeping: *libro* (book) + *teni* (to keep) + *-ado* (ongoing action) – book-keeping,
-word for word. The dictionary [23] explains it as entering income and expenditure, *en- kaj el-spezoj*, into the books –
+word for word. The dictionary [24] explains it as entering income and expenditure, *en- kaj el-spezoj*, into the books –
 the very word spezado, its first implementation, is named after. Esperanto belongs to no nation and takes its roots
 mostly from European languages – fitting for a protocol meant to become a European standard. Say *li-bro-te-NA-do*.
 
@@ -289,7 +296,10 @@ the regulation: Real Decreto 1007/2023, <https://www.boe.es/diario_boe/txt.php?i
 [22] Agencia Tributaria, practical guide, VERI\*FACTU.
 <https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/5-impuesto-sobre-valor-anadido/5_12-veri-factu.html>
 
-[23] Reta Vortaro, the free Esperanto dictionary, articles *libr/o* and *spez/o*.
+[23] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 5 (1) (e).
+<https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng>
+
+[24] Reta Vortaro, the free Esperanto dictionary, articles *libr/o* and *spez/o*.
 <https://www.reta-vortaro.de/revo/art/libr.html>, <https://www.reta-vortaro.de/revo/art/spez.html>
 
 ---
@@ -301,4 +311,6 @@ the regulation: Real Decreto 1007/2023, <https://www.boe.es/diario_boe/txt.php?i
   used is not verified.
 - OPEN: the state of the French, Polish and Spanish obligations after the dates named here; the press reports that
   Spain has postponed its own, so the paper names no date for it.
+- OPEN: how erasing books after their retention period is recorded, so that a chain of entries that begins later can
+  be told from a damaged one; the specification leaves this open, too (part 0010).
 - OPEN: which independent body could take over the protocol, and how.
