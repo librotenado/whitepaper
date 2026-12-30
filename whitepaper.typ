@@ -4,509 +4,289 @@
 #show: librotenado.with(
   title: "librotenado",
   subtitle: "An open protocol for accounting data in Europe",
-  version: "0.12",
+  version: "0.13",
   date: none,
   status: "Draft",
-  stand: "2026-11-05",
-  rev: "23c05d5",
+  stand: "2026-12-30",
+  rev: "bac0e10",
 )
 
-== 1. Summary
-<1-summary>
-#strong[librotenado is an open protocol for accounting data in Europe.] It defines one harmonised model for everything a set
-of books consists of -- organisations and persons, periods, a chart of accounts, bookings, currencies, documents,
-invoices, reports and filings -- and treats the formats that already exist as translations of that model: European
-e-invoices (EN 16931 and Peppol), national e-invoicing and reporting systems, SAF-T audit files, ISO 20022 bank
-statements, XBRL financial statements and national charts of accounts.
-
-Four ideas carry the protocol:
-
-- #strong[One model, many translations.] The model is the reference. Every existing format is a translation into and out
-  of it -- unambiguous, reversible where the format allows, versioned and tested per country. Where a country
-  distinguishes more finely than the model, the model grows; a translation never bends.
-- #strong[The original stays the receipt.] An incoming e-invoice, a bank statement or a scanned receipt is kept exactly as
-  received. The data the books need -- kind, number, date -- stand in the model of their own; the original is kept
-  beside them and never replaced.
-- #strong[Synchronisation is built in.] Books are a growing set of immutable events, ordered by hybrid logical clocks and
-  chained by hashes. Where two devices produce something the rules forbid, the protocol puts it on a review list
-  instead of merging it silently.
-- #strong[Open for everyone.] The specification is published under CC BY 4.0, the reference library under the MIT licence.
-  Anyone may implement librotenado -- free projects and commercial vendors alike.
-
-librotenado is published by falkOSS, a non-profit company for free software in formation in Germany. Its first
-implementation is the free accounting software spezado; the protocol itself belongs to no product and is designed so
-that it can later move to an independent body or a standards organisation.
-
-== 2. The problem
-<2-the-problem>
-=== 2.1 One business, many formats
-<21-one-business-many-formats>
-Accounting data in Europe is increasingly exchanged in structured, machine-readable form -- but country by country.
-
-- #strong[Invoices.] The European standard EN 16931 defines the semantic data model of an electronic invoice, with two
-  syntaxes (UBL and UN/CEFACT CII); Directive 2014/55/EU requires public contracting authorities to accept invoices
-  that comply with it \[1\]\[2\]. Peppol BIS Billing 3.0 is a Core Invoice Usage Specification (CIUS) of EN 16931 and is
-  used on the Peppol network \[3\].
-- #strong[National e-invoicing systems.] On top of the common standard, member states have built their own systems:
-  Italy has required electronic invoices between resident businesses through its exchange system SdI since
-  1 January 2019 \[4\]; Poland\'s national system KSeF became mandatory in stages from 1 February 2026 \[5\]; Spain
-  regulates invoicing software itself and requires chained invoice records under the VERI\*FACTU regulation \[6\]\[7\]
-  (current application dates #strong[OPEN];); France requires all businesses to be able to receive electronic invoices
-  from 1 September 2026, with issuing obligations phased in until 2027 \[8\]; Germany has required businesses to be
-  able to receive e-invoices since 1 January 2025, with transitional rules for issuing \[9\].
-- #strong[Cross-border reporting.] With the VAT in the Digital Age package, the EU introduces digital reporting
-  requirements based on e-invoicing; for cross-border B2B transactions they apply from 1 July 2030 \[10\]\[11\].
-- #strong[Audit files.] The OECD\'s Standard Audit File for Tax (SAF-T) describes an XML file that a tax authority can
-  request from a business\'s accounting system \[12\]. Countries adopt their own variants -- Norway, for example,
-  requires the SAF-T Financial format for accounting periods from 2020 \[13\].
-- #strong[Bank statements.] ISO 20022 defines the cash management messages (camt) in which banks report booked entries
-  and balances to account holders, among them camt.053 BankToCustomerStatement \[14\].
-- #strong[Financial statements.] Listed issuers in the EU publish annual financial reports in the European Single
-  Electronic Format with Inline XBRL \[15\]; Germany requires balance sheet and profit and loss account to be
-  transmitted electronically to the tax authority (§ 5b EStG) \[16\], in XBRL according to an official taxonomy \[17\].
-- #strong[Charts of accounts.] Some countries prescribe a national chart of accounts. France\'s Plan comptable général
-  applies to every entity required to prepare annual accounts and contains a detailed nomenclature of accounts \[18\];
-  how strictly the account numbers bind is #strong[OPEN];. Belgium has a minimum standardised chart of accounts (PCMN),
-  consolidated in a royal decree of 21 October 2018 -- its exact scope is #strong[OPEN];. Other countries leave the chart to
-  the business; in Germany, for example, standard charts from software vendors are common practice (#strong[OPEN];:
-  source).
-
-=== 2.2 Standards for the parts, no model for the whole
-<22-standards-for-the-parts-no-model-for-the-whole>
-Each of these standards is good at its part. EN 16931 describes an invoice, camt.053 a bank statement, SAF-T an
-audit extract, XBRL a financial statement. None of them describes the books as a whole: how an invoice becomes a
-booking, how a bank entry settles it, how bookings add up to a statement, how that statement becomes a filing -- and
-how all of this is kept consistent while several people and devices work on it.
-
-Accounting software fills that gap with its own internal model. Every vendor builds one, every vendor translates the
-same national formats into it, and every vendor carries the cost of following each country\'s changes.
-
-=== 2.3 What gets lost
-<23-what-gets-lost>
-When books move -- from one program to another, from one vendor to the next, from a business to its tax adviser, or
-across a border -- they usually move through an export format that was built for a different purpose: a SAF-T file
-for the auditor, a CSV export, a vendor-specific interchange format. What the target format cannot express is lost:
-the link between a booking and its receipt, the history of corrections, the finer distinctions of the source chart
-of accounts. librotenado does not quantify that loss; no reliable figures are known to the authors (#strong[OPEN];).
-
-== 3. Principles
-<3-principles>
-+ #strong[One model as the reference.] There is exactly one librotenado model. Formats, countries and products are
-  described in relation to it, never the other way round.
-+ #strong[Translations are exact.] A translation is unambiguous: one input yields one output. Where a format can carry
-  everything the model holds for a given document, the translation is reversible; where it cannot, the
-  specification states what is dropped, and nothing is invented on the way back.
-+ #strong[The model grows, translations do not bend.] If a country distinguishes something the model does not, the model
-  is extended -- for everyone -- instead of hiding the distinction in a country-specific mapping.
-+ #strong[The original is the receipt.] A received document is stored byte for byte. The data the books need stand in the
-  model on their own; they refer to the original and never replace it.
-+ #strong[Nothing is overwritten.] Books are append-only. Corrections are new events that refer to what they correct.
-+ #strong[Conflicts are visible.] When concurrent work breaks a rule of accounting, a person decides. The protocol never
-  resolves such a conflict silently.
-+ #strong[Private by design.] Books are end-to-end encrypted between the people and devices that share them. Whoever
-  transports them does not need to read them.
-+ #strong[One value, one form.] Every value has exactly one written form -- an amount, an identity, an absent member -- so
-  that the same content always has the same hash.
-+ #strong[Open for everyone.] The specification is free to read, implement and extend; the reference library is free to
-  use in any product.
-
-== 4. The model
-<4-the-model>
-The model is described here in outline; the normative definitions belong in the specification.
-
-=== 4.1 Parties and periods
-<41-parties-and-periods>
-A set of books always belongs to at least one #strong[organisation] or #strong[natural person] -- its owners. An organisation --
-a company, an association, a foundation, a partnership -- carries its name, legal form, register entries and tax
-numbers, each with the scheme that issued it, and how its capital is divided: shares are always counted in whole
-numbers of a nominal amount (a capital of 1,024 euros in 512 shares of 2 euros), and what fraction someone holds
-follows from the counts. A person carries their tax numbers and their roles in organisations -- shareholder, partner,
-managing director -- with the shares they hold.
-
-Several owners may share one set of books. Every line of a booking names the owner whose books it is in, and each
-owner\'s lines balance on their own: an internet bill can be split between a business and its owner\'s private books
-in one booking, resting on one document.
-
-A booking can also be one side of a #strong[transaction] shared with other sets of books -- the business and the private
-books of the same person, kept apart -- and every device that holds several of them checks that the sides belong
-together.
-
-How an owner keeps its books is recorded from a date on, as an event of its own: the functional currency, the start
-of the financial year, cash basis or double entry, the VAT scheme with the period of its returns and whether their
-deadlines are extended, the national chart it works with, and the region whose public holidays move its deadlines.
-Every device then derives the same reports and deadlines. The books start with #strong[opening balances];, booked once
-against the opening balance sheet; after that, balances carry on from year to year by themselves. There is no
-closing booking: a balance sheet shows the income and expenses of the current financial year as the result for the
-year and those of earlier years as retained earnings. Moving the start of the financial year ends the year before
-early -- a short financial year.
-
-An owner\'s books are #strong[closed] up to a date by an event that names the state of the books it was decided on and the
-software the figures were derived with. A booking or configuration that arrives later for a closed period, written
-offline on another device, is reported; corrections go into the open period. A closed period is #strong[reopened] only
-by an event of its own that names the closing and gives a reason; nothing is deleted.
-
-=== 4.2 A harmonised chart of accounts
-<42-a-harmonised-chart-of-accounts>
-The chart of accounts is the core of the model. Instead of a flat list of numbers, it is a #strong[hierarchy of accounts
-with attributes];: what kind of item an account holds (asset, liability, equity, income, expense), its tax treatment,
-its counterparty type, its role in statements, and further attributes as countries require them.
-
-The aim is a chart that is #strong[at least as fine as every national chart] it translates to. A national chart then
-becomes a view on the harmonised one: each national account corresponds to exactly one harmonised account -- together
-with the accounts that refine it. Where two national accounts would fall onto the same harmonised account, the
-harmonised chart is coarser than the national one at that point, and a new account or attribute is added to the
-model.
-
-Accounts are identified by UUIDs \[28\] that carry no meaning -- no number, no path, no name -- so an account can move in
-the hierarchy or be renamed without anything that refers to it changing; names come from translation data per language.
-The books may open their own accounts below the harmonised ones -- each bank account, each customer; they inherit kind
-and attributes of their parent, so every translation still works.
-
-=== 4.3 Bookings as immutable events
-<43-bookings-as-immutable-events>
-A #strong[booking] is a set of debit and credit lines on accounts, balanced for every owner in every currency, with a date, a
-text and references to the documents it is based on. Bookings are recorded as #strong[events];: once written, an event never
-changes. A correction is a reversal event plus a new booking, both referring to the original. The current state of the
-books -- balances, open items, statements -- is derived from the events.
-
-=== 4.4 Currencies
-<44-currencies>
-Every amount carries its currency and is an exact count of the currency\'s smallest unit -- 12.40 euros are 1,240 cents
--- never a floating-point number. How a currency divides is reference data, not part of any amount: the euro into 100
-cents, the yen not at all, ether into gwei and wei. Currency codes follow ISO 4217 \[25\]; currencies outside it --
-crypto assets, vouchers, bonus points -- have codes of their own that can never collide with an ISO code.
-
-A booking in a foreign currency keeps the original amount and the amount in the organisation\'s functional currency,
-together with the exchange rate. Revaluations at period end are bookings like any other (#strong[OPEN];: not yet
-specified).
-
-=== 4.5 Documents
-<45-documents>
-A #strong[document] is what a booking is based on: an invoice, a credit note, a till receipt, a bank statement, an
-authority\'s notice. It is a record of its own -- its kind, its number, the date it bears, the day it was received --
-and the file it came as, the #strong[original];, is kept beside it as an artefact: stored byte for byte, identified by its
-cryptographic hash, but nothing in the books depends on reading it. Without a file there is no document; a booking
-without one says why. A document may back several bookings -- an invoice and its payment -- and a booking may rest on
-several documents.
-
-=== 4.6 Invoices
-<46-invoices>
-An #strong[invoice] in the model covers everything EN 16931 can express, plus what national systems add (for example
-clearance identifiers returned by a tax authority). Outgoing invoices are generated from the model and then
-translated into the format the recipient or the country requires; incoming invoices are recorded as documents, their
-originals kept, and translated into the model.
-
-Invoice numbers must be unique. The EU VAT Directive requires a sequential number \"based on one or more series\"
-that uniquely identifies the invoice \[19\]. librotenado uses this: every device that issues invoices receives its own
-#strong[series];, so that devices working offline never issue the same number; a series taken by two devices at once is
-reported for review. The seller\'s details and the customers are parties of the books, with their contacts, and travel
-with them.
-
-=== 4.7 Reports and filings
-<47-reports-and-filings>
-#strong[Reports] -- trial balance, balance sheet, profit and loss account, VAT returns, tax forms -- are defined as
-functions of the events and the chart of accounts. A #strong[report mapping] says, for one version of one national
-report, which accounts and tax codes fall into which of its positions; the protocol publishes the mappings per
-country and year, as drafts until tax advisers of the country have reviewed them. Because every report is derived,
-it can be recomputed for any point in time and any version of the rules. Some reports are kept #strong[per customer] -- the
-recapitulative statement of supplies to businesses in other EU member states sums them per customer\'s VAT
-identification number, taken from the invoices behind the bookings; a booking that names none, or several, goes to the
-review list instead of being guessed.
-
-A #strong[filing] is a report submitted to an authority. It records the #strong[state] of the books it was derived from -- a
-hash over all events -- so that anyone with the same events can derive it again, and it shows when later events make
-it outdated. A filing is never changed; a correction is a new filing that refers to the first. What the authority
-returns -- an acknowledgement, a notice -- is kept as a document.
-
-== 5. Translations
-<5-translations>
-=== 5.1 What a translation is
-<51-what-a-translation-is>
-A translation is a versioned pair of functions between the model and one external format: an #strong[import] (format to
-model) and an #strong[export] (model to format). Each translation states:
-
-- the exact format version it implements (for example a specific Peppol BIS or SAF-T release);
-- for every element of the format, the model element it maps to;
-- what, if anything, is lost in either direction;
-- the test cases that prove the above.
-
-A translation is #strong[unambiguous];: the same input always yields the same output. It is #strong[reversible] where the format
-permits: importing an exported document gives back the original model data, and exporting an imported document gives
-back an equivalent document. Where reversibility is impossible -- because a format has fewer fields than the model --
-the specification names the difference instead of guessing.
-
-=== 5.2 Formats in scope
-<52-formats-in-scope>
-#figure(
-  align(center)[#table(
-    columns: 3,
-    align: (auto,auto,auto,),
-    table.header([Family], [Examples], [Role in the model],),
-    table.hline(),
-    [European e-invoice], [EN 16931 (UBL, CII), Peppol BIS Billing 3.0 \[1\]\[3\]], [invoices in and out],
-    [National e-invoicing and reporting], [SdI (Italy) \[4\], KSeF (Poland) \[5\], VERI\*FACTU (Spain) \[6\], French reform \[8\], German formats \[9\]], [invoices, clearance and reporting data],
-    [Audit files], [SAF-T and national variants \[12\]\[13\]], [export of the books for authorities and auditors],
-    [Bank statements], [ISO 20022 camt.053 \[14\], SWIFT MT940 and the CSV files of banks], [import of bank entries as receipts, matching to open items],
-    [Financial statements], [XBRL, Inline XBRL / ESEF \[15\], E-Bilanz \[17\]], [export of reports],
-    [Charts of accounts], [national charts, e.g. France \[18\]], [views on the harmonised chart],
-  )]
-  , kind: table
-  )
-
-The list per country -- which formats are mandatory, from when, for whom -- is maintained in the specification, with
-a source for every entry (#strong[OPEN];: first complete country list).
-
-=== 5.3 Versioned and tested per country
-<53-versioned-and-tested-per-country>
-Formats change: schemas get new versions, taxonomies are updated, national rules move dates. librotenado therefore
-versions each translation independently of the model. A document always records which translation version produced
-it, so it can be read again years later with the same rules.
-
-Every translation comes with a #strong[public test suite];: example documents for each country, the expected model data,
-and round-trip tests. Official example files and validation artefacts published by authorities and standards bodies
-are used wherever their licences allow (#strong[OPEN];: licence review per source). An implementation that passes the
-suite for a country can say so.
-
-=== 5.4 Originals stay
-<54-originals-stay>
-When an e-invoice arrives -- say as an XML document in a national format -- librotenado stores that document unchanged
-as the receipt and imports a translation into the model. A rendering for people, a translation into another format or
-an export for an auditor is always derived from the original and never replaces it. This keeps the books aligned
-with retention rules that refer to the document as received; for Germany, the exact requirements for retaining the
-structured part of an e-invoice are #strong[OPEN] (source: the tax administration\'s guidance on e-invoicing \[9\]).
-
-== 6. Synchronisation and security
-<6-synchronisation-and-security>
-=== 6.1 A growing set of events
-<61-a-growing-set-of-events>
-The books of an organisation are a set of immutable events that only grows. Devices -- a phone, a laptop, a server,
-a tax adviser\'s software -- exchange the events they are missing. Because events never change and are identified by
-their hash, exchanging them is idempotent: receiving the same event twice changes nothing, and the order of arrival
-does not matter for which events exist.
-
-=== 6.2 Ordering with hybrid logical clocks
-<62-ordering-with-hybrid-logical-clocks>
-To present events in a meaningful order and to tell which events a device knew when it wrote a new one, each event
-carries a #strong[hybrid logical clock] timestamp. Hybrid logical clocks combine physical time with a logical counter: they
-capture causality like logical clocks while staying close to wall-clock time \[20\]. The accounting date of a booking is
-separate from this timestamp -- a booking dated last month can be recorded today.
-
-=== 6.3 A hash chain per device
-<63-a-hash-chain-per-device>
-Each device chains its own events: every event contains the hash of the device\'s previous event. A gap or an altered
-event in a device\'s history is therefore detectable by anyone who holds the chain. The idea is established in tax
-practice: Spain\'s VERI\*FACTU regulation requires each invoice record to contain the hash of the previous record \[7\].
-librotenado applies it to all events, per device, so that devices can work offline without coordinating.
-
-A hash is only useful if every implementation computes the same one. Events are therefore hashed over a canonical
-encoding -- JSON as defined by the JSON Canonicalization Scheme \[26\], without floating-point numbers -- that any
-implementation can reproduce byte for byte. The hash is taken over the event #strong[as received];, and the event is passed
-on as received: a device running an older version keeps what a newer version added, and the chain stays intact.
-
-=== 6.4 Invariants and the review list
-<64-invariants-and-the-review-list>
-Accounting has rules that concurrent work can break. Examples:
-
-- #strong[unique invoice numbers] -- prevented by number ranges per device (4.6), and detected if ranges were misconfigured;
-- #strong[closed periods] -- a device that was offline records a booking in a period that another device has since closed;
-- #strong[double reversals] -- two devices reverse the same booking independently;
-- #strong[unbalanced states] -- for example an open item settled twice by two bank matches.
-
-The same holds for what has not arrived yet: a booking on an account, a document or an owner whose description is
-still on its way is reported, not rejected.
-
-The specification lists these #strong[invariants];. After every synchronisation, an implementation checks them. A
-violation is never resolved automatically: the affected events go onto a #strong[review list];, where a person decides --
-for example by keeping one reversal and reversing the other. The decision is itself an event, so the resolution is
-part of the books and visible to auditors.
-
-=== 6.5 End-to-end encryption for groups
-<65-end-to-end-encryption-for-groups>
-Books are shared by groups that change over time: the owners, an accountant, a tax adviser, several devices per
-person. librotenado encrypts events end to end for such a group, with an architecture inspired by any-sync, the
-protocol of Anytype \[27\]:
-
-- #strong[Two strands.] The events stay a set without an order. Beside them, a strictly ordered list records who belongs
-  to the books and which key is current. Only this list needs an order -- between two parties they agree on it
-  themselves, with more an orderer sequences it without being able to read the books.
-- #strong[One books key.] Events and originals are encrypted with a symmetric key, wrapped for each member with the
-  member\'s public key. When a member leaves, a new key is made for everything that follows.
-- #strong[A chain of keys.] Each new key encrypts the previous one. Whoever holds the current key can read the whole
-  history -- as a new tax adviser or an auditor must, for ten years and more.
-
-Messaging Layer Security (MLS), RFC 9420 \[21\], was the first candidate. It is built for chats: new members do not
-receive the history, and changes of membership need one agreed order. The design above gives up MLS\'s healing after a
-compromised device in exchange for an order only on members and a history that stays readable.
-
-The specification fixes the algorithms -- Ed25519 for signatures \[29\], HPKE with X25519 for wrapping the books key
-for a member \[30\], XChaCha20-Poly1305 for events, originals and the chain of keys -- and the member list, the
-envelope and the requests to a relay byte for byte. A device joins with an #strong[invitation];, a secret its person
-carries from a device of the books; a #strong[recovery code];, kept on paper, is a member of its own and brings the books
-back when every device is lost. Access for a limited time is #strong[OPEN];.
-
-=== 6.6 Relays and backends
-<66-relays-and-backends>
-Two kinds of servers can take part:
-
-- A #strong[relay] stores and forwards encrypted events. It sees which group an event belongs to and its size, but not its
-  content. Because a relay needs no trust beyond availability, anyone can run one -- a vendor, an association, a
-  hosting company, and later possibly public bodies (#strong[OPEN];: interest and legal framework).
-- A #strong[backend] is a full participant: it holds keys, reads the books and can, for example, compute reports or submit
-  filings on behalf of the organisation. A backend is a trusted peer of the group, added and removed like a device.
-
-An organisation can therefore choose between keeping everything on its own devices, using a relay for availability,
-or using a backend for services -- and change its choice without changing its books.
-
-== 7. Filings
-<7-filings>
-Most filings follow the same pattern: compute a report from the books, translate it into the format an authority
-prescribes, submit it through the authority\'s channel, and record the acknowledgement. librotenado defines #strong[one open
-interface] for this pattern -- inputs, the submitted document, status, acknowledgement, corrections -- and #strong[adapters
-per country] that implement it.
-
-Adapters are separate services that an implementation reaches over HTTPS through a documented REST interface, so they can
-run on the same machine or be offered by a provider. Credentials for an authority\'s system stay with the adapter or
-the device that submits; they are not part of the protocol. What the two sides send each other is specified as
-types: the submission with its filer, the status of a submission, the receipt the authority returned, and errors. The
-implementation authenticates itself to the adapter with a bearer token, and an adapter refuses a submission whose
-filer is not the filing\'s.
-
-The first adapter targets Germany, where tax filings are submitted through ELSTER; the tax administration provides
-software vendors with the ERiC library for checking and transmitting data \[22\]. Under which conditions an open
-implementation may integrate ERiC is #strong[OPEN];. Further adapters follow the country list of chapter 5.
-
-Each filing records the state of the books it was computed from, and what the authority returned is kept as a
-document, so that a filing can always be traced back to the bookings behind it.
-
-== 8. Implementations
-<8-implementations>
-librotenado is meant to have many implementations. The project provides:
-
-- #strong[the specification] -- the model, the translations, the synchronisation and encryption rules, the filing
-  interface, and the test suites;
-- #strong[a reference library in Rust] -- data model, translations, synchronisation and encryption, usable from other
-  languages through bindings (#strong[OPEN];: which bindings first); published on crates.io.
-
-The first application built on librotenado is #strong[spezado];, a free accounting program. It is one implementation among
-the ones that may follow; the specification makes no assumption about it.
-
-=== 8.1 Where it stands
-<81-where-it-stands>
-Version 0.12 of the specification and the reference library covers, as a draft:
-
-- the base types, events and synchronisation, and the canonical encoding (parts 0001--0003), with closing and
-  reopening periods (0002);
-- the harmonised chart of accounts with the French PCG and the German SKR 03 and SKR 04 as translations (0004);
-- documents with their originals: e-invoices after EN 16931 read and written in UBL and CII, with XRechnung and
-  ZUGFeRD, tested against the published test cases of the German KoSIT; bank statements from camt.053, MT940 and CSV
-  (0005);
-- parties with their contacts, the configuration of their books with financial years, short ones included, how they
-  write invoices and a series of invoice numbers per device (0008);
-- reports: the German balance sheet and profit and loss account after the HGB, the advance VAT return, the Anlage EÜR
-  and the positions of the E-Bilanz, with the result of the year on equity, and the recapitulative statement per
-  customer (0009);
-- filings, derived over a period, from the balances or per customer, their events and the interface to the adapters
-  that submit them (0007), and the data transfer to German tax auditors after the GoBD (0010);
-- end-to-end encryption: members and keys, the member list, envelopes, relays, invitations and recovery codes (0006).
-
-spezado, a preview, keeps a freelancer\'s books for a year on this basis
-and synchronises them between the person\'s devices. The German mappings are drafts until tax advisers have reviewed them.
-
-== 9. Licences and governance
-<9-licences-and-governance>
-=== 9.1 Licences
-<91-licences>
-- #strong[Specification and whitepaper: CC BY 4.0] \[23\] -- anyone may copy, adapt and build on the text, including in
-  standards documents and commercial products, with attribution.
-- #strong[Reference library: MIT] \[24\] -- anyone may use it in free or proprietary software.
-- Formats, schemas and taxonomies of third parties keep their own licences; the specification refers to them and
-  reuses them only as far as their licences allow.
-
-Contributions are accepted under the Developer Certificate of Origin, without a contributor licence agreement.
-
-=== 9.2 Versioning
-<92-versioning>
-The model, each translation and the synchronisation protocol carry their own version numbers. Additions that do not
-change the meaning of existing data are minor versions; anything else is a major version with a documented migration.
-Because events record the versions that produced them, old books stay readable.
-
-=== 9.3 Governance
-<93-governance>
-librotenado is published by falkOSS, a non-profit company for free software in formation in Germany (#strong[OPEN];: status
-of the incorporation and of the non-profit recognition at publication). The protocol is kept separate from any
-product from the start -- its own organisation, repositories, website and whitepaper -- so that it can move as a whole
-to an independent body, a foundation or a standards organisation when the community of implementers is ready for it.
-Which body and which process is #strong[OPEN];.
-
-Until then, decisions are taken in public: proposals as issues, changes as pull requests, every claim about an
-existing standard with a source.
-
-== 10. The name
-<10-the-name>
+#emph[This paper says why librotenado exists and what it wants to become. What it can do today is in the
+#link("https://github.com/librotenado/librotenado")[main repository];.]
+
+== 1. The problem
+<1-the-problem>
+A carpenter in Lille buys oak from a sawmill near Freiburg and sells a staircase to a hotel in Milan. Each of these
+transactions is simple. Something was delivered, somebody owes money, the bank says when it arrived. Written down, it
+would fit on a postcard.
+
+In the books it becomes something else. The invoice from Freiburg follows one set of rules, the one to Milan another. The
+bank reports payments in a third format. The accounts carry the numbers of the French chart of accounts, which mean
+nothing to the sawmill\'s bookkeeper. The tax return wants the same figures again, sorted differently. And if the carpenter
+changes the accounting program one day, it turns out that the postcard cannot simply be handed over: the new program keeps
+its books in a way of its own.
+
+Bookkeeping is one of the oldest common languages of business. Debit and credit mean the same in Lille, Freiburg and
+Milan. The data in which books are kept has no common language. That shows in three places:
+
+- #strong[Moving.] Books travel from one program to another, from a business to its tax adviser, from a parent to the child who
+  takes over the shop. They travel through files made for another purpose, and what the file cannot express stays behind:
+  which receipt belongs to which entry, what was corrected and why, the finer distinctions of the old accounts.
+- #strong[Working together.] An owner, a bookkeeper and an adviser look at the same books, but each often has a copy. Then
+  somebody has to find out which one is right.
+- #strong[Keeping.] In Germany, books have to be kept for ten years and booking documents for eight \[1\]. That is longer than
+  many a program lives. Data that only its own program can read is a cabinet whose key somebody else holds.
+
+How much this costs all businesses together, nobody seems to have measured. Whoever has moved books once knows it for
+their own case.
+
+== 2. How it came to this
+<2-how-it-came-to-this>
+In 1494 the mathematician Luca Pacioli had a thick book printed in Venice. Between algebra and tables of coins it contained
+a treatise on double-entry bookkeeping \[2\]. He had not invented the method; a ledger of Florentine bankers from 1211
+already shows clear signs of it \[3\]. But now it was in print, and it spread across Europe. The idea is so good that it has
+hardly changed: every amount is written down twice, where it comes from and where it goes, and if the two sides are not
+equal, there is a mistake.
+
+For centuries paper carried this idea, and paper is generous. Anyone who had learned the trade could open a stranger\'s
+ledger and read it.
+
+With the computer, each program got a memory of its own, laid out as its makers saw fit. That was no ill will. There was
+simply no agreement on what an entry looks like when a machine keeps it. Agreements came later, one after the other, and
+each came from someone who needed one particular part:
+
+- #strong[The auditors.] In 2005 the OECD published the first guidance on a standard audit file for tax, SAF-T, so that auditors
+  get data from any accounting system in a readable form \[4\]. Norway has required businesses to be able to produce such
+  a file for periods from 2020 on \[5\].
+- #strong[The banks.] ISO 20022 describes, among many other messages, the account statement that a bank sends to its customer
+  \[6\].
+- #strong[The stock exchanges and tax offices.] Listed companies in the EU publish their annual reports in a single electronic
+  format \[7\]. German businesses transmit their balance sheet to the tax office as a prescribed data set \[8\].
+- #strong[The buyers.] A directive of 2014 called for a European standard for the electronic invoice, EN 16931, which public
+  authorities have to accept \[9\].
+
+The invoice is where Europe came closest to a common language. It is also where one can watch the dialects grow. Italy
+has required electronic invoices between businesses at home since 2019 \[10\]. Poland introduced its national system in
+stages from February 2026 \[11\]. Spain regulates the invoicing software itself and has every invoice record contain a
+fingerprint of the one before \[12\]. France set the start for September 2026, with small businesses following a year later in
+issuing \[13\]. In Germany, only structured data has counted as an electronic invoice since 2025 \[14\]. Each country has its
+reasons, dates, exceptions and additions.
+
+The EU is trying to bring this back together: from July 2030, transactions between businesses across borders are to be
+reported digitally, and by 2035 countries with a reporting system of their own must have aligned it with the European
+one \[15\]. That will help the invoice. The books behind it are not its subject.
+
+== 3. What there is today
+<3-what-there-is-today>
+#strong[The standards for the parts] are good, and nobody should replace them. EN 16931 says precisely what belongs in an
+invoice, and Peppol, which builds on it, gives everyone who uses it one set of rules for sending it \[16\]. The
+account statement of ISO 20022 says precisely what happened at the bank. But an invoice does not know which entry it became, and
+an account statement does not know which invoice it settled.
+
+#strong[SAF-T] goes further. It holds the general ledger, customers and suppliers, invoices and payments, and since its second
+version inventory and fixed assets \[4\]. Norway\'s tax administration points out that the file also makes it easier to share
+data between different accounting systems \[5\]. Its purpose is the audit, though: a picture of a certain period, taken out of a
+system for somebody who examines it. One does not go on working in the picture.
+
+#strong[XBRL Global Ledger] comes closest to what librotenado wants. It is an open standard for recording the details of any ledger
+independently of the system, for archiving them, drilling down from a report to the single entry and moving data from
+system to system \[17\]. Whoever wants to connect the ledgers of a large group finds a thought-out vocabulary there. It
+describes the entries. How two people keep writing in the same books without a common server, which receipt has to stay unaltered, and
+how a national chart of accounts maps onto another are questions that its introduction does not raise.
+
+#strong[Plain-text accounting];, the family of Ledger, hledger and Beancount, has shown something else: books can be a simple
+file that a person can read, that needs no vendor, and that several independent programs understand, more or less \[18\].
+It is the most convincing proof that open bookkeeping data works. It leaves out law on purpose: the names of accounts, tax
+and official forms are up to whoever writes the file.
+
+#strong[National charts of accounts] are a common language, too, within their borders. France prescribes one that every entity
+derives its own from \[19\]. In Germany the charts published by DATEV, SKR 03 and SKR 04, are the most widely used \[20\];
+they are free to download and updated every year. Between countries there is no dictionary.
+
+#strong[The programs themselves] fill the gaps, each with an inner model of its own. How far that carries can be seen when books move,
+even within one product. The German service Lexware Office describes openly what happens when a sole trader becomes a
+limited company and needs a new account there: receipts and entries can be exported from the old account but not imported into the
+new one; those still needed are entered again one by one \[21\]. That is an honest help page of a well-made product. It
+also shows how little can be taken for granted if there is no common format.
+
+So there are standards for the edges of bookkeeping: for what comes in, what goes out and what is examined. For the
+middle, the books people work in every day, everybody still builds their own.
+
+== 4. The idea
+<4-the-idea>
+#strong[One model for the whole of the books, and every existing format a translation of it.]
+
+Translators know the trick. To translate between thirty languages directly, one needs a dictionary for every pair. With one
+language in the middle, each needs only one. librotenado wants to be this language in the middle: a description of everything that
+belongs in books, from the owner to the entry, the receipt, the report and the return to the tax office. An invoice from Freiburg, an
+account statement from Milan and a chart from Paris are translated into it and, where needed, out of it.
+
+This only works if the middle is not the lowest common denominator. That is where the first principle comes from, and the others
+follow from what books are.
+
+=== The model grows, the translation does not bend
+<the-model-grows-the-translation-does-not-bend>
+If a country distinguishes something that the model does not know, the model learns it, for everyone. The convenient
+alternative would be a remark, a miscellaneous field, a special case for that country. That is how common formats turn into thirty dialects
+again. For the same reason every translation has to say what gets lost, if anything does. A gap one knows about can be
+handled. A gap that a program quietly fills with a guess ends up in a tax return.
+
+=== The original stays the receipt
+<the-original-stays-the-receipt>
+A translation is a convenience, the invoice as it arrived is the evidence. German tax law, for example, wants the structured part
+of an electronic invoice kept intact in its original form \[14\]. Therefore the original is kept byte for byte, and what the
+books need from it stands beside it. If a translation turns out to be wrong ten years later, it can be made again.
+
+=== Nothing is overwritten
+<nothing-is-overwritten>
+Proper bookkeeping has no eraser. Whoever makes a mistake strikes the entry with a counter-entry, and both remain
+legible. This old rule turns out to be just what computers need to work together: if entries are only ever added and never
+changed, two devices can compare which entries the other is missing and hand them over, in any order, as often as they
+like, and end up with the same books. No central computer has to decide who is first. The carpenter books on the train without a
+connection, the bookkeeper in the office at the same time, and in the evening both have everything.
+
+If every device also links its entries like a chain, each with a fingerprint of the one before, a missing or altered entry shows.
+Spain requires the same of invoicing software, to make sure that nothing was skipped or left out \[22\].
+
+=== A person decides
+<a-person-decides>
+Working apart has a price. Two people may cancel the same entry, or somebody books into a month the other has just
+closed. A program could resolve that silently by some rule. For a list of groceries that would be fine. In books it would
+be a forgery with good intentions. Such cases therefore go onto a list, a person decides, and the decision itself
+becomes part of the books.
+
+=== Private by design
+<private-by-design>
+Books tell what somebody earns, whom they owe and how they are doing. They should be readable for those who keep and check them and for
+nobody on the way. The protocol demands that whatever carries books between devices cannot read them. It does not say
+how, because the answer has nothing to do with accounting and will change more often than accounting does.
+
+=== Exact, and the same everywhere
+<exact-and-the-same-everywhere>
+Money is counted, not measured: twelve euros forty are 1,240 cents, not a fraction that a computer rounds. And every
+content has exactly one way of being written down, so that two programs from two makers arrive at the same fingerprint for the
+same entry. Without that, \"the same books\" would be a matter of opinion.
+
+== 5. The vision
+<5-the-vision>
+The carpenter in Lille changes the accounting program. It takes as long as copying a folder. Every entry is there, with its
+receipt, its corrections and the note from March. The old program could be opened tomorrow, and the books would still be right.
+
+The tax adviser uses other software than the carpenter. Neither notices. They work in the same books, not on two copies
+of them, and when both touch the same thing, they see it and talk about it.
+
+A French group buys a workshop in Freiburg. Nobody retypes a chart of accounts. The accounts from Freiburg can be
+seen as French ones, and where the two countries mean different things, the difference has a name.
+
+A parliament changes a form. Today, every maker of accounting software in that country reads the same law and builds the same
+change. In future one of them, or a chamber of tax advisers, or the ministry itself writes the translation down once,
+with examples to test it against, and all others use it. Makers compete on being pleasant and clever. They no longer compete on who
+has typed in the form.
+
+Somebody writes a small program for one single thing, a cash book for a village festival, a statistic for a co-operative of
+farmers. It does not have to become an accounting suite first, because it can read and write books.
+
+And in forty years a historian opens the books of a small company that no longer exists, kept in a program nobody
+remembers, and reads them like Pacioli\'s readers read a ledger.
+
+That is the aim: #strong[that books belong to those who keep them, and can be read by everyone they are shown to] -- in every
+program, in every country of Europe, for as long as they are needed.
+
+== 6. Why free and open
+<6-why-free-and-open>
+A language that somebody owns is not one. If a company could decide who may speak it, what a word means from next year on or what the
+dictionary costs, all others would do well to keep their own. This is why librotenado has to be open, more so than any program built on it.
+
+The specification is therefore under CC BY 4.0: anyone may copy it, build on it and take it over into a standard. The
+reference library is under MIT, so that it can go into any software, including that of commercial makers. They are expressly
+invited. A protocol for accounting data that only free programs understand would have missed its purpose, for the
+carpenter does not choose the adviser\'s software.
+
+The tests belong to it as well. \"We support the format\" is easily said. Public examples with the expected result let anyone check
+whether it is true.
+
+librotenado is published by falkOSS, and spezado, falkOSS\'s free accounting program, is its first user. Neither should be its
+owner in the long run. That is why the protocol has had its own name, its own home and its own paper from the start and says
+nothing about spezado in its rules: it can move as a whole to an independent body when enough others build on it. Who that will
+be is for them to decide as well.
+
+== 7. The name
+<7-the-name>
 ```
 LIBRO + TENi + ADO → librotenado
 ```
 
 #emph[librotenado] is Esperanto for bookkeeping: #emph[libro] (book) + #emph[teni] (to keep) + #emph[-ado] (ongoing action) -- book-keeping,
-word for word. The dictionary \[31\] explains it as entering income and expenditure, #emph[en- kaj el-spezoj];, into the books --
+word for word. The dictionary \[23\] explains it as entering income and expenditure, #emph[en- kaj el-spezoj];, into the books --
 the very word spezado, its first implementation, is named after. Esperanto belongs to no nation and takes its roots
 mostly from European languages -- fitting for a protocol meant to become a European standard. Say #emph[li-bro-te-NA-do];.
 
-== 11. Next steps
-<11-next-steps>
-+ Have tax advisers review the German mappings -- charts, reports, tax codes -- before the first stable release.
-+ Share books with other people -- rights, removing members -- and give relays a home with public bodies (6.5, 6.6).
-+ Revaluation of foreign currencies at period end (4.4).
-+ Build the first filing adapter (Germany).
-+ Complete the country list with sources (chapter 5) and add the next countries, Austria and Switzerland first.
-+ Write a translation to SAF-T with its test suite.
-+ Invite implementers, tax advisers and public bodies to review the model.
-
 == Sources
 <sources>
-+ Directive 2014/55/EU on electronic invoicing in public procurement --
-  #link("https://eur-lex.europa.eu/eli/dir/2014/55/oj")
-+ European Commission, European legislation on eInvoicing (EN 16931, syntaxes UBL and CII) --
-  #link("https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/European+legislation+on+eInvoicing")
-+ OpenPeppol, Peppol BIS Billing 3.0 -- #link("https://docs.peppol.eu/poacc/billing/3.0/bis/")
-+ Agenzia delle Entrate, La fattura elettronica --
-  #link("https://www.agenziaentrate.gov.it/portale/web/guest/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/la-fattura-elettronica")
-+ Ministry of Finance of Poland, KSeF -- scope of mandatory KSeF --
-  #link("https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/zakres-obowiazkowego-ksef/")
-+ Real Decreto 1007/2023 (Reglamento VERI\*FACTU), BOE-A-2023-24840 --
-  #link("https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-24840")
-+ Agencia Tributaria, FAQ VERI\*FACTU -- Huella o «hash» --
-  #link("https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/huella-hash.html")
-+ Ministère de l\'Économie, Tout savoir sur la facturation électronique pour les entreprises --
-  #link("https://www.economie.gouv.fr/tout-savoir-sur-la-facturation-electronique-pour-les-entreprises")
-+ Bundesministerium der Finanzen, Fragen und Antworten zur Einführung der obligatorischen E-Rechnung --
-  #link("https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html")
-+ Council Directive (EU) 2025/516 (VAT in the Digital Age) -- #link("https://eur-lex.europa.eu/eli/dir/2025/516/oj")
-+ European Commission, VAT in the Digital Age (ViDA) --
-  #link("https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en")
-+ OECD, Guidance Note: Standard Audit File -- Tax, Version 2.0 (2010) --
-  #link("https://web-archive-storage.oecd.org/aemint-web-archive-prod/web-archive/31/319f3ea18d49a9a849ac736cc1cb6b6325080f23fcee60705509cf6b00a8af4e.pdf")
-+ Skatteetaten, SAF-T Financial --
-  #link("https://www.skatteetaten.no/en/business-and-organisation/start-and-run/best-practices-accounting-and-cash-register-systems/saf-t-financial/")
-+ ISO 20022, Message Definition Report, Bank-to-Customer Cash Management (camt) --
-  #link("https://www.iso20022.org/sites/default/files/2020-12/ISO20022_MDRPart2_BankToCustomerCashManagement_2020_2021_v1_ForSEGReview.pdf")
-+ Commission Delegated Regulation (EU) 2019/815 (ESEF) -- #link("https://eur-lex.europa.eu/eli/reg_del/2019/815/oj")
-+ § 5b Einkommensteuergesetz -- #link("https://www.gesetze-im-internet.de/estg/__5b.html")
-+ Federal tax administration, E-Bilanz and XBRL taxonomies -- #link("https://www.esteuer.de")
-+ Autorité des normes comptables, Plan comptable général (consolidated, 1 January 2026) --
-  #link("https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/PCG--1er-janvier-2026.pdf")
-+ Council Directive 2006/112/EC (VAT Directive), Article 226 -- #link("https://eur-lex.europa.eu/eli/dir/2006/112/oj")
-+ Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases (technical report, 2014) --
-  #link("https://www.cse.buffalo.edu/~demirbas/publications/hlc.pdf")
-+ RFC 9420, The Messaging Layer Security (MLS) Protocol (July 2023) -- #link("https://www.rfc-editor.org/rfc/rfc9420")
-+ ELSTER, information for software developers (ERiC) -- #link("https://www.elster.de/eportal/infoseite/entwickler")
-+ Creative Commons Attribution 4.0 International -- #link("https://creativecommons.org/licenses/by/4.0/")
-+ MIT License (SPDX) -- #link("https://spdx.org/licenses/MIT.html")
-+ ISO 4217, Currency codes -- #link("https://www.iso.org/iso-4217-currency-codes.html")
-+ RFC 8785, JSON Canonicalization Scheme (JCS) (June 2020) -- #link("https://www.rfc-editor.org/rfc/rfc8785")
-+ any-sync, Access control and encryption -- #link("https://sync.any.org/access-control/")
-+ RFC 9562, Universally Unique IDentifiers (UUIDs) (May 2024) -- #link("https://www.rfc-editor.org/rfc/rfc9562")
-+ RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA) (January 2017) -- #link("https://www.rfc-editor.org/rfc/rfc8032")
-+ RFC 9180, Hybrid Public Key Encryption (February 2022) -- #link("https://www.rfc-editor.org/rfc/rfc9180")
-+ Reta Vortaro, the free Esperanto dictionary: #emph[spezo];, #emph[librotenado] --
-  #link("https://www.reta-vortaro.de/revo/art/spez.html");, #link("https://www.reta-vortaro.de/revo/art/libr.html")
+Web pages retrieved on 2026-12-29 and 2026-12-30.
+
+\[1\] Abgabenordnung, § 147 (3). #link("https://www.gesetze-im-internet.de/ao_1977/__147.html")
+
+\[2\] MacTutor History of Mathematics, University of St Andrews, #emph[Luca Pacioli];.
+#link("https://mathshistory.st-andrews.ac.uk/Biographies/Pacioli/")
+
+\[3\] Wikipedia, #emph[Double-entry bookkeeping];, \"Early evolution\".
+#link("https://en.wikipedia.org/wiki/Double-entry_bookkeeping")
+
+\[4\] OECD, #emph[Guidance for the Standard Audit File -- Tax, Version 2.0] (2010), sections 9 to 15.
+#link("https://web-archive-storage.oecd.org/aemint-web-archive-prod/web-archive/31/319f3ea18d49a9a849ac736cc1cb6b6325080f23fcee60705509cf6b00a8af4e.pdf")
+
+\[5\] Norwegian Tax Administration, SAF-T Financial.
+#link("https://www.skatteetaten.no/en/business-and-organisation/start-and-run/best-practices-accounting-and-cash-register-systems/saf-t-financial/")
+
+\[6\] ISO 20022, Message Definition Report, Bank-to-Customer Cash Management (camt.053).
+#link("https://www.iso20022.org/sites/default/files/2020-12/ISO20022_MDRPart2_BankToCustomerCashManagement_2020_2021_v1_ForSEGReview.pdf")
+
+\[7\] European Securities and Markets Authority, Electronic Reporting (ESEF).
+#link("https://www.esma.europa.eu/issuer-disclosure/electronic-reporting")
+
+\[8\] Einkommensteuergesetz, § 5b. #link("https://www.gesetze-im-internet.de/estg/__5b.html")
+
+\[9\] European Commission, European legislation on eInvoicing (Directive 2014/55/EU, EN 16931).
+#link("https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/European+legislation+on+eInvoicing")
+
+\[10\] Agenzia delle Entrate, La fattura elettronica.
+#link("https://www.agenziaentrate.gov.it/portale/web/guest/aree-tematiche/fatturazione-elettronica/guida-fatturazione-elettronica/la-fattura-elettronica")
+
+\[11\] Ministry of Finance of Poland, scope of mandatory KSeF.
+#link("https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/zakres-obowiazkowego-ksef/")
+
+\[12\] Agencia Tributaria, VERI\*FACTU, questions on the \"huella\" (hash).
+#link("https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/huella-hash.html");;
+the regulation: Real Decreto 1007/2023, #link("https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-24840")
+
+\[13\] Service Public Entreprendre, Facturation électronique.
+#link("https://entreprendre.service-public.gouv.fr/actualites/A15683")
+
+\[14\] Bundesministerium der Finanzen, questions and answers on the mandatory e-invoice, questions 1 to 13.
+#link("https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html")
+
+\[15\] European Commission, VAT in the Digital Age (ViDA).
+#link("https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en")
+
+\[16\] OpenPeppol, Peppol BIS Billing 3.0. #link("https://docs.peppol.eu/poacc/billing/3.0/bis/")
+
+\[17\] XBRL International, XBRL Global Ledger: Transactional Reporting.
+#link("https://www.xbrl.org/the-standard/what/global-ledger/")
+
+\[18\] Plain Text Accounting, overview and comparison of the programs. #link("https://plaintextaccounting.org/")
+
+\[19\] Autorité des normes comptables, Plan comptable général (1 January 2026), articles 1011-5, 1121-1 and 1131-1.
+#link("https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Plans%20comptables/2026/PCG--1er-janvier-2026.pdf")
+
+\[20\] DATEV, Standard-Kontenrahmen.
+#link("https://www.datev.de/web/de/berufsgruppenuebergreifend/ratgeber/rechnungswesen/datev-standard-kontenrahmen")
+
+\[21\] Lexware Office, help: moving to a new account.
+#link("https://help.lexware.de/de-form/articles/662043-accountwechsel-mit-deinen-daten-in-einen-neuen-lexware-office-account-umziehen")
+
+\[22\] Agencia Tributaria, practical guide, VERI\*FACTU.
+#link("https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/5-impuesto-sobre-valor-anadido/5_12-veri-factu.html")
+
+\[23\] Reta Vortaro, the free Esperanto dictionary, articles #emph[libr/o] and #emph[spez/o];.
+#link("https://www.reta-vortaro.de/revo/art/libr.html");, #link("https://www.reta-vortaro.de/revo/art/spez.html")

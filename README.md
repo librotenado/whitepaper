@@ -5,10 +5,10 @@ project.
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.12, a draft in step with the specification 0.12; OPEN points remain |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.13, draft |
 | [whitepaper.pdf](whitepaper.pdf) | set with Typst from the Markdown | generated |
 
-The whitepaper explains why and how; the normative specification lives in
+The whitepaper says why librotenado exists and what it wants to become; the specification, and what it can do today, are in
 [librotenado](https://github.com/librotenado/librotenado). Its first implementation is
 [spezado](https://github.com/spezado/spezado).
 
