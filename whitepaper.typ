@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "e5b290e",
+  rev: "f6a8bd3",
 )
 
 #emph[This paper says why librotenado exists and what it wants to become. What it can do today is in the
@@ -200,8 +200,8 @@ receipt, its corrections and the note from March. The old program could be opene
 The tax adviser uses other software than the carpenter. Neither notices. They work in the same books, not on two copies
 of them, and when both touch the same thing, they see it and talk about it.
 
-One person runs a bicycle shop and a café. Two sets of books, two results, one VAT return, and nobody adds anything up
-by hand.
+One person runs a bicycle shop and a café, teaches music and manages a company. Every activity has its own result, the
+tax returns draw on all of them, and nobody adds anything up by hand.
 
 A French group buys a workshop in Freiburg. Nobody retypes a chart of accounts. The accounts from Freiburg can be
 seen as French ones, and where the two countries mean different things, the difference has a name.
@@ -237,10 +237,14 @@ carpenter does not choose the adviser\'s software.
 The tests belong to it as well. \"We support the format\" is easily said. Public examples with the expected result let anyone check
 whether it is true.
 
-librotenado is published by falkOSS, and spezado, falkOSS\'s free accounting program, is its first user. Neither should be its
-owner in the long run. That is why the protocol has had its own name, its own home and its own paper from the start, and why
-its rules assume nothing about spezado: it can move as a whole to an independent body when enough others build on it. Who that will
-be is for them to decide as well.
+Openness alone does not keep a language together. Anyone may change the specification, but a changed one should carry
+a name of its own. Whoever says \"librotenado\" should mean the same thing, and the tests should be able to show it.
+
+librotenado is published by #link("https://falkoss.org")[falkOSS];, which is being founded to work for the common good and
+measures itself against its #link("https://github.com/falkoss/manifesto")[manifesto];. spezado, its free accounting program,
+is the first user. Neither should be the owner of the protocol in the long run. That is why the protocol has had its
+own name, its own home and its own paper from the start, and why its rules assume nothing about spezado: it can move
+as a whole to an independent body when enough others build on it. Who that will be is for them to decide as well.
 
 == 7. The name
 <7-the-name>
