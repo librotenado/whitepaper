@@ -1,7 +1,7 @@
 ---
 title: librotenado
 subtitle: An open protocol for accounting data in Europe
-version: 0.13
+version: 0.14
 status: Draft
 ---
 
@@ -257,6 +257,10 @@ LIBRO + TENi + ADO → librotenado
 word for word. The dictionary [27] explains it as entering income and expenditure, *en- kaj el-spezoj*, into the books –
 the very word spezado, its first implementation, is named after. Esperanto belongs to no nation and takes its roots
 mostly from European languages – fitting for a protocol meant to become a European standard. Say *li-bro-te-NA-do*.
+
+The mark is a T-account, the classic picture of bookkeeping. Two short strokes have been taken out of its crossbar and
+stand below it: debit and credit, equal in length, so the account balances. The two corners around it mark an excerpt
+from a larger, open whole.
 
 ## Sources
 

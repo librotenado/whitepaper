@@ -5,7 +5,7 @@ project.
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.13, draft |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.14, draft |
 | [whitepaper.pdf](whitepaper.pdf) | set with Typst from the Markdown | generated |
 
 The whitepaper says why librotenado exists and what it wants to become; the specification, and what it can do today, are in
