@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "ca57e62",
+  rev: "726e2ec",
 )
 
 #emph[This paper says why librotenado exists and what it wants to become. What it can do today is in the
@@ -27,7 +27,7 @@ changes the accounting program one day, it turns out that the postcard cannot si
 its books in a way of its own.
 
 Bookkeeping is one of the oldest common languages of business. Debit and credit mean the same in Lille, Freiburg and
-Milan. The data in which books are kept has no common language. That shows in three places:
+Milan. The data in which books are kept has no common language. That shows in four places:
 
 - #strong[Moving.] Books travel from one program to another, from a business to its tax adviser, from a parent to the child who
   takes over the shop. They travel through files made for another purpose, and what the file cannot express stays behind:
@@ -36,9 +36,12 @@ Milan. The data in which books are kept has no common language. That shows in th
   somebody has to find out which one is right.
 - #strong[Keeping.] In Germany, books have to be kept for ten years and booking documents for eight \[1\]. That is longer than
   many a program lives. Data that only its own program can read is a cabinet whose key somebody else holds.
+- #strong[Reporting.] Every state wants figures from the books in forms of its own, and the forms change. Each maker of
+  accounting software then reads the same rules and builds the same change, and the same work is done once per
+  program.
 
-How much this costs all businesses together, nobody seems to have measured. Whoever has moved books once knows it for
-their own case.
+How much this costs all businesses together we do not know; we have found no figures. Whoever has moved books once
+knows it for their own case.
 
 == 2. How it came to this
 <2-how-it-came-to-this>
