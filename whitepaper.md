@@ -116,12 +116,15 @@ programs hand bookings to its own [21]. It is practical and does its job. But it
 German account numbers and tax keys, it carries bookings and master data rather than whole books, and one company
 decides what it will look like tomorrow.
 
-**The programs themselves** fill the gaps, each with an inner model of its own. How far that carries can be seen when
-books move, even within one product. The German service Lexware Office describes openly what happens when a sole
-trader becomes a limited company and needs a new account there. Contacts and products can be taken along. Receipts and
-entries can be exported from the old account but not imported into the new one; those still needed are entered again
-one by one [22]. A new company does begin new books, so this is no fault. It shows how little can be taken for
-granted, even within one product.
+**The programs themselves** fill the gaps, each with an inner model of its own. How far such a model carries shows as
+soon as life does not fit it. Somebody in Germany runs a bicycle shop and a café. Each has books and a result of its
+own. For VAT the two are one enterprise, because the law counts everything a person does in business as one [22], so a
+single return covers both.
+
+Lexware Office, a German service for the browser, describes openly that an account holds one business only, that data
+from several accounts cannot be merged automatically, and that joint returns have to be put together by hand outside
+it [23]. An installed program of the same maker, for Windows, can add the two up [24]. What a business is, each
+program decides for itself.
 
 So there are standards for the edges of bookkeeping: for what comes in, what goes out and what is examined. For the
 middle, the books people work in every day, everybody still builds their own.
@@ -159,8 +162,9 @@ changed, two devices can compare which entries the other is missing and hand the
 like, and end up with the same books. No central computer has to decide who is first. The carpenter books on the train without a
 connection, the bookkeeper in the office at the same time, and in the evening both have everything.
 
-If every device also links its entries like a chain, each with a fingerprint of the one before, a missing or altered entry shows.
-Spain requires the same of invoicing software, to make sure that nothing was skipped or left out [23].
+If every device also links its entries like a chain, each with a fingerprint of the one before, a missing or altered
+entry shows. Spain's rules for invoicing software, which take effect in the course of 2027, ask for the same, to make
+sure that nothing was skipped or left out [25].
 
 ### A person decides
 
@@ -171,14 +175,15 @@ becomes part of the books.
 
 ### Private by design
 
-Books tell what somebody earns, whom they owe and how they are doing. They should be readable for those who keep and check them and for
-nobody on the way. The protocol demands that whatever carries books between devices cannot read them. It does not say
-how, because the answer has nothing to do with accounting and will change more often than accounting does.
+Books tell what somebody earns, whom they owe and how they are doing. They should be readable for those who keep and
+check them and for nobody on the way. The protocol demands that whatever carries books between devices cannot read
+them. And because nobody else can open the books, it demands a way back for those who have lost every device. It does
+not say how, because the answer has nothing to do with accounting and will change more often than accounting does.
 
 ### Kept as long as needed, then gone
 
 That nothing is overwritten does not mean that everything stays forever. Books name customers, suppliers and
-employees, and European law wants data about people kept no longer than its purpose requires [24]. While the law asks
+employees, and European law wants data about people kept no longer than its purpose requires [26]. While the law asks
 for the books, nothing may disappear from them. Once it no longer does, whoever keeps them must be able to let them
 go, and what remains should show that they were erased on purpose and not tampered with.
 
@@ -195,6 +200,9 @@ receipt, its corrections and the note from March. The old program could be opene
 
 The tax adviser uses other software than the carpenter. Neither notices. They work in the same books, not on two copies
 of them, and when both touch the same thing, they see it and talk about it.
+
+Somebody runs a bicycle shop and a café. Two sets of books, two results, one VAT return, and nobody adds anything up
+by hand.
 
 A French group buys a workshop in Freiburg. Nobody retypes a chart of accounts. The accounts from Freiburg can be
 seen as French ones, and where the two countries mean different things, the difference has a name.
@@ -238,7 +246,7 @@ LIBRO + TENi + ADO → librotenado
 ```
 
 *librotenado* is Esperanto for bookkeeping: *libro* (book) + *teni* (to keep) + *-ado* (ongoing action) – book-keeping,
-word for word. The dictionary [25] explains it as entering income and expenditure, *en- kaj el-spezoj*, into the books –
+word for word. The dictionary [27] explains it as entering income and expenditure, *en- kaj el-spezoj*, into the books –
 the very word spezado, its first implementation, is named after. Esperanto belongs to no nation and takes its roots
 mostly from European languages – fitting for a protocol meant to become a European standard. Say *li-bro-te-NA-do*.
 
@@ -306,16 +314,22 @@ the regulation: Real Decreto 1007/2023, <https://www.boe.es/diario_boe/txt.php?i
 [21] DATEV Developer Portal, DATEV-Format.
 <https://developer.datev.de/de/file-formats/details/datev-format/getting-started>
 
-[22] Lexware Office, help: moving to a new account.
-<https://help.lexware.de/de-form/articles/662043-accountwechsel-mit-deinen-daten-in-einen-neuen-lexware-office-account-umziehen>
+[22] Umsatzsteuergesetz, § 2 (1). <https://www.gesetze-im-internet.de/ustg_1980/__2.html>
 
-[23] Agencia Tributaria, practical guide, VERI\*FACTU.
+[23] Lexware Office, help: several companies in one account.
+<https://help.lexware.de/de-form/articles/547978-kann-ich-mehrere-firmen-in-einem-account-verwalten>
+
+[24] Lexware, handbook 2026 for *buchhaltung* and *financial office*, "Konsolidierte Umsatzsteuer-Voranmeldung".
+<https://www.lexware.de/fileadmin/support/handbuecher/2026/handbuch_buchhaltung_financialoffice.pdf>; system
+requirements: <https://www.lexware.de/systemvoraussetzungen/>
+
+[25] Agencia Tributaria, practical guide, VERI\*FACTU.
 <https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/5-impuesto-sobre-valor-anadido/5_12-veri-factu.html>
 
-[24] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 5 (1) (e).
+[26] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 5 (1) (e).
 <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng>
 
-[25] Reta Vortaro, the free Esperanto dictionary, articles *libr/o* and *spez/o*.
+[27] Reta Vortaro, the free Esperanto dictionary, articles *libr/o* and *spez/o*.
 <https://www.reta-vortaro.de/revo/art/libr.html>, <https://www.reta-vortaro.de/revo/art/spez.html>
 
 ---
@@ -325,8 +339,8 @@ the regulation: Real Decreto 1007/2023, <https://www.boe.es/diario_boe/txt.php?i
 - OPEN: figures on what is lost, or what it costs, when books move between programs; none are known to the authors.
 - OPEN: XBRL Global Ledger is described after the introduction by XBRL International, not after its taxonomy; how widely it is
   used is not verified.
-- OPEN: the state of the French, Polish and Spanish obligations after the dates named here; the press reports that
-  Spain has postponed its own, so the paper names no date for it.
+- OPEN: the state of the French, Polish and Spanish obligations after the dates named here. Spain has postponed its
+  own; the dates of 1 January and 1 July 2027 are those of the Agencia Tributaria's page of 30 April 2026 [25].
 - OPEN: how erasing books after their retention period is recorded, so that a chain of entries that begins later can
   be told from a damaged one; the specification leaves this open, too (part 0010).
 - OPEN: which independent body could take over the protocol, and how.
