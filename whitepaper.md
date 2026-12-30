@@ -207,8 +207,8 @@ The tests belong to it as well. "We support the format" is easily said. Public e
 whether it is true.
 
 librotenado is published by falkOSS, and spezado, falkOSS's free accounting program, is its first user. Neither should be its
-owner in the long run. That is why the protocol has had its own name, its own home and its own paper from the start and says
-nothing about spezado in its rules: it can move as a whole to an independent body when enough others build on it. Who that will
+owner in the long run. That is why the protocol has had its own name, its own home and its own paper from the start, and why
+its rules assume nothing about spezado: it can move as a whole to an independent body when enough others build on it. Who that will
 be is for them to decide as well.
 
 ## 7. The name
