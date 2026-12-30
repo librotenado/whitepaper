@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "fc2005c",
+  rev: "a09e0ad",
 )
 
 #emph[This paper says why librotenado exists and what it wants to become. What it can do today is in the
@@ -101,20 +101,26 @@ system to system \[17\]. Whoever wants to connect the ledgers of a large group f
 describes the entries. How two people keep writing in the same books without a common server, which receipt has to stay unaltered, and
 how a national chart of accounts maps onto another are questions that its introduction does not raise.
 
-#strong[Plain-text accounting];, the family of Ledger, hledger and Beancount, has shown something else: books can be a simple
-file that a person can read, that needs no vendor, and that several independent programs understand, more or less \[18\].
-It is the most convincing proof that open bookkeeping data works. It leaves out law on purpose: the names of accounts, tax
-and official forms are up to whoever writes the file.
+#strong[Plain-text accounting];, the family of Ledger, hledger and Beancount, has shown something else: books can be a
+simple file that a person can read, that needs no vendor, and that several independent programs understand, more or
+less \[18\]. It is the most convincing proof that open bookkeeping data works. The law it leaves to its users: the names
+of accounts, tax and official forms are up to whoever writes the file.
 
 #strong[National charts of accounts] are a common language, too, within their borders. France prescribes one that every entity
 derives its own from \[19\]. In Germany the charts published by DATEV, SKR 03 and SKR 04, are the most widely used \[20\];
 they are free to download and updated every year. Between countries there is no dictionary.
 
-#strong[The programs themselves] fill the gaps, each with an inner model of its own. How far that carries can be seen when books move,
-even within one product. The German service Lexware Office describes openly what happens when a sole trader becomes a
-limited company and needs a new account there: receipts and entries can be exported from the old account but not imported into the
-new one; those still needed are entered again one by one \[21\]. That is an honest help page of a well-made product. It
-also shows how little can be taken for granted if there is no common format.
+#strong[The format of one maker] can become a common language as well. DATEV describes openly the file in which other
+programs hand bookings to its own \[21\]. It is practical and does its job. But it is laid out for one program and for
+German account numbers and tax keys, it carries bookings and master data rather than whole books, and one company
+decides what it will look like tomorrow.
+
+#strong[The programs themselves] fill the gaps, each with an inner model of its own. How far that carries can be seen when
+books move, even within one product. The German service Lexware Office describes openly what happens when a sole
+trader becomes a limited company and needs a new account there. Contacts and products can be taken along. Receipts and
+entries can be exported from the old account but not imported into the new one; those still needed are entered again
+one by one \[22\]. A new company does begin new books, so this is no fault. It shows how little can be taken for
+granted, even within one product.
 
 So there are standards for the edges of bookkeeping: for what comes in, what goes out and what is examined. For the
 middle, the books people work in every day, everybody still builds their own.
@@ -153,7 +159,7 @@ like, and end up with the same books. No central computer has to decide who is f
 connection, the bookkeeper in the office at the same time, and in the evening both have everything.
 
 If every device also links its entries like a chain, each with a fingerprint of the one before, a missing or altered entry shows.
-Spain requires the same of invoicing software, to make sure that nothing was skipped or left out \[22\].
+Spain requires the same of invoicing software, to make sure that nothing was skipped or left out \[23\].
 
 === A person decides
 <a-person-decides>
@@ -171,7 +177,7 @@ how, because the answer has nothing to do with accounting and will change more o
 === Kept as long as needed, then gone
 <kept-as-long-as-needed-then-gone>
 That nothing is overwritten does not mean that everything stays forever. Books name customers, suppliers and
-employees, and European law wants data about people kept no longer than its purpose requires \[23\]. While the law asks
+employees, and European law wants data about people kept no longer than its purpose requires \[24\]. While the law asks
 for the books, nothing may disappear from them. Once it no longer does, whoever keeps them must be able to let them
 go, and what remains should show that they were erased on purpose and not tampered with.
 
@@ -231,7 +237,7 @@ LIBRO + TENi + ADO → librotenado
 ```
 
 #emph[librotenado] is Esperanto for bookkeeping: #emph[libro] (book) + #emph[teni] (to keep) + #emph[-ado] (ongoing action) -- book-keeping,
-word for word. The dictionary \[24\] explains it as entering income and expenditure, #emph[en- kaj el-spezoj];, into the books --
+word for word. The dictionary \[25\] explains it as entering income and expenditure, #emph[en- kaj el-spezoj];, into the books --
 the very word spezado, its first implementation, is named after. Esperanto belongs to no nation and takes its roots
 mostly from European languages -- fitting for a protocol meant to become a European standard. Say #emph[li-bro-te-NA-do];.
 
@@ -296,14 +302,17 @@ the regulation: Real Decreto 1007/2023, #link("https://www.boe.es/diario_boe/txt
 \[20\] DATEV, Standard-Kontenrahmen.
 #link("https://www.datev.de/web/de/berufsgruppenuebergreifend/ratgeber/rechnungswesen/datev-standard-kontenrahmen")
 
-\[21\] Lexware Office, help: moving to a new account.
+\[21\] DATEV Developer Portal, DATEV-Format.
+#link("https://developer.datev.de/de/file-formats/details/datev-format/getting-started")
+
+\[22\] Lexware Office, help: moving to a new account.
 #link("https://help.lexware.de/de-form/articles/662043-accountwechsel-mit-deinen-daten-in-einen-neuen-lexware-office-account-umziehen")
 
-\[22\] Agencia Tributaria, practical guide, VERI\*FACTU.
+\[23\] Agencia Tributaria, practical guide, VERI\*FACTU.
 #link("https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/5-impuesto-sobre-valor-anadido/5_12-veri-factu.html")
 
-\[23\] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 5 (1) (e).
+\[24\] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 5 (1) (e).
 #link("https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng")
 
-\[24\] Reta Vortaro, the free Esperanto dictionary, articles #emph[libr/o] and #emph[spez/o];.
+\[25\] Reta Vortaro, the free Esperanto dictionary, articles #emph[libr/o] and #emph[spez/o];.
 #link("https://www.reta-vortaro.de/revo/art/libr.html");, #link("https://www.reta-vortaro.de/revo/art/spez.html")
